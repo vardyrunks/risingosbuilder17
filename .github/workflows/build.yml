@@ -1,4 +1,13 @@
-- name: Sync RisingOS and Device Trees
+name: Build RisingOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync RisingOS and Device Trees
         run: |
           mkdir -p ~/risingos
           cd ~/risingos
