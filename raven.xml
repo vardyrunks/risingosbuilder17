@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <project name="LineageOS/android_device_google_raven" path="device/google/raven" revision="lineage-24.0" />
+  <project name="LineageOS/android_device_google_raven" path="device/google/raven" remote="github" revision="lineage-24.0" />
+  <project name="acultur/RadioactiveKernel_Raviole" path="kernel/google/raviole" remote="github" revision="release-unified" />
+  <project name="TheMuppets/proprietary_vendor_google_raven" path="vendor/google/raven" remote="github" revision="lineage-24.0" />
 </manifest>
