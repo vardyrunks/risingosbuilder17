@@ -7,22 +7,26 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
       - name: Install Repo and Sync
         run: |
-          mkdir -p ~/.bin
-          curl -s https://storage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
-          chmod a+x ~/.bin/repo
-          export PATH="$HOME/.bin:$PATH"
+          sudo curl -s https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
+          sudo chmod a+x /usr/local/bin/repo
+
           mkdir -p ~/risingos
           cd ~/risingos
+
           repo init -u https://github.com/RisingOS-Revived/android -b seventeen --git-lfs
+
           mkdir -p .repo/local_manifests
-          cp $GITHUB_WORKSPACE/.repo/local_manifests/raven.xml .repo/local_manifests/
+          cp "$GITHUB_WORKSPACE/raven.xml" .repo/local_manifests/raven.xml
+
           repo sync -c --no-clone-bundle --optimized-fetch --prune --force-sync -j$(nproc --all)
 
       - name: Build RisingOS for Raven
         run: |
-          export PATH="$HOME/.bin:$PATH"
           cd ~/risingos
           source build/envsetup.sh
           riseup raven userdebug
