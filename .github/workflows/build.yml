@@ -1,31 +1,15 @@
-name: Build RisingOS
-
-on:
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Setup Environment
+- name: Sync RisingOS and Device Trees
         run: |
-          mkdir -p ~/.bin
-          curl -s https://storage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
-          chmod a+x ~/.bin/repo
-          export PATH="$HOME/.bin:$PATH"
-          mkdir ~/rising && cd ~/rising
-          repo init -u https://github.com/RisingOS-Revived/android -b seventeen --git-lfs
+          mkdir -p ~/risingos
+          cd ~/risingos
+          repo init -u https://github.com/RisingTechOSS/android -b seventeen --git-lfs
+          mkdir -p .repo/local_manifests
+          cp $GITHUB_WORKSPACE/.repo/local_manifests/raven.xml .repo/local_manifests/
+          repo sync -c --no-clone-bundle --optimized-fetch --prune --force-sync -j$(nproc --all)
 
-      - name: Sync Sources
+      - name: Build RisingOS for Raven
         run: |
-          export PATH="$HOME/.bin:$PATH"
-          cd ~/rising
-          repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
-
-      - name: Build ROM
-        run: |
-          export PATH="$HOME/.bin:$PATH"
-          cd ~/rising
+          cd ~/risingos
           source build/envsetup.sh
           riseup raven userdebug
           rise b
