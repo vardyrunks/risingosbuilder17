@@ -1,0 +1,34 @@
+name: Build
+
+```yaml
+name: Build RisingOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Environment
+        run: |
+          mkdir -p ~/.bin
+          curl [https://storage.googleapis.com/git-repo-downloads/repo](https://storage.googleapis.com/git-repo-downloads/repo) > ~/.bin/repo
+          chmod a+x ~/.bin/repo
+          export PATH="$HOME/.bin:$PATH"
+          mkdir ~/rising && cd ~/rising
+          repo init -u [https://github.com/RisingOS-Revived/android](https://github.com/RisingOS-Revived/android) -b seventeen --git-lfs
+
+      - name: Sync Sources
+        run: |
+          export PATH="$HOME/.bin:$PATH"
+          cd ~/rising
+          repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
+
+      - name: Build ROM
+        run: |
+          export PATH="$HOME/.bin:$PATH"
+          cd ~/rising
+          source build/envsetup.sh
+          riseup raven userdebug
+          rise b
