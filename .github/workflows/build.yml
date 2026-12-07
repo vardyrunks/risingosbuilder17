@@ -1,6 +1,3 @@
-name: Build
-
-```yaml
 name: Build RisingOS
 
 on:
@@ -13,11 +10,11 @@ jobs:
       - name: Setup Environment
         run: |
           mkdir -p ~/.bin
-          curl [https://storage.googleapis.com/git-repo-downloads/repo](https://storage.googleapis.com/git-repo-downloads/repo) > ~/.bin/repo
+          curl -s https://storage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
           chmod a+x ~/.bin/repo
           export PATH="$HOME/.bin:$PATH"
           mkdir ~/rising && cd ~/rising
-          repo init -u [https://github.com/RisingOS-Revived/android](https://github.com/RisingOS-Revived/android) -b seventeen --git-lfs
+          repo init -u https://github.com/RisingOS-Revived/android -b seventeen --git-lfs
 
       - name: Sync Sources
         run: |
