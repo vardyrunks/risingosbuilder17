@@ -7,8 +7,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Sync RisingOS and Device Trees
+      - name: Install Repo and Sync
         run: |
+          mkdir -p ~/.bin
+          curl -s https://storage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
+          chmod a+x ~/.bin/repo
+          export PATH="$HOME/.bin:$PATH"
           mkdir -p ~/risingos
           cd ~/risingos
           repo init -u https://github.com/RisingTechOSS/android -b seventeen --git-lfs
@@ -18,6 +22,7 @@ jobs:
 
       - name: Build RisingOS for Raven
         run: |
+          export PATH="$HOME/.bin:$PATH"
           cd ~/risingos
           source build/envsetup.sh
           riseup raven userdebug
